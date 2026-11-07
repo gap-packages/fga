@@ -1,131 +1,103 @@
 #############################################################################
 ##  
-#W PackageInfo.g               FGA package                  Christian Sievers
-##
-## The package info file for the FGA package
-##
-#Y 2003 - 2018
+##  Demo PackageInfo.g for the GitHubPagesForGAP
 ##
 
 SetPackageInfo( rec(
 
-PackageName := "FGA",
-Subtitle := "Free Group Algorithms",
-Version := "1.5.0",
-Date := "04/04/2023", # dd/mm/yyyy format
-License := "GPL-2.0-or-later",
+PackageName := "GitHubPagesForGAP",
+
+Subtitle := "A GitHub Pages generator for GAP packages",
+Version := "0.4",
+Date := "10/04/2025", # dd/mm/yyyy format
+License := "0BSD",
 
 Persons := [
-  rec( 
-    LastName      := "Sievers",
-    FirstNames    := "Christian",
+  rec(
+    LastName      := "Horn",
+    FirstNames    := "Max",
+    IsAuthor      := true,
+    IsMaintainer  := true,
+    Email         := "mhorn@rptu.de",
+    WWWHome       := "https://www.quendi.de/math",
+    GitHubUsername:= "fingolfin",
+    PostalAddress := Concatenation(
+                       "Fachbereich Mathematik\n",
+                       "RPTU Kaiserslautern-Landau\n",
+                       "Gottlieb-Daimler-Straße 48\n",
+                       "67663 Kaiserslautern\n",
+                       "Germany" ),
+    Place         := "Kaiserslautern, Germany",
+    Institution   := "RPTU Kaiserslautern-Landau"
+  ),
+
+  rec(
+    LastName      := "Thor",
+    FirstNames    := "A. U.",
     IsAuthor      := true,
     IsMaintainer  := false,
-    Email         := "c.sievers@tu-bs.de",
+    #Email         := "author@example.com",
   ),
+
   rec(
-    LastName      := "GAP Team",
-    FirstNames    := "The",
+    LastName      := "Itor",
+    FirstNames    := "Jan",
     IsAuthor      := false,
     IsMaintainer  := true,
-    Email         := "support@gap-system.org",
+    #Email         := "janitor@example.com",
   ),
 ],
 
-Status := "accepted",
+Status := "other",
 
-CommunicatedBy := "Edmund Robertson (St. Andrews)",
-AcceptDate := "05/2005",
+# The following are not strictly necessary in your own PackageInfo.g
+# (in the sense that update.g only looks at the usual fields
+# like PackageWWWHome, ArchiveURL etc.). But they are convenient
+# if you use exactly the scheme for your package website that we propose.
+GithubUser := "gap-system",
+GithubRepository := ~.PackageName,
+GithubWWW := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
 
-##  For a central overview of all packages and a collection of all package
-##  archives it is necessary to have two files accessible which should be
-##  contained in each package:
-##     - A README file, containing a short abstract about the package
-##       content and installation instructions.
-##     - The file you are currently reading or editing!
-##  You must specify URLs for these two files, these allow to automate 
-##  the updating of package information on the GAP Website, and inclusion
-##  and updating of the package in the GAP distribution.
-#
-
-PackageWWWHome := "https://gap-packages.github.io/fga/",
-
+PackageWWWHome := Concatenation("https://", ~.GithubUser, ".github.io/", ~.GithubRepository, "/"),
 README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
 PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
-SourceRepository := rec( 
-  Type := "git", 
-  URL := "https://github.com/gap-packages/fga"
-),
-IssueTrackerURL := Concatenation( ~.SourceRepository.URL, "/issues" ),
+# The following assumes you are using the Github releases system. If not, adjust
+# it accordingly.
+ArchiveURL     := Concatenation(~.GithubWWW,
+                    "/releases/download/v", ~.Version, "/",
+                    ~.GithubRepository, "-", ~.Version),
 
-ArchiveFormats := ".tar.gz",
-ArchiveURL     := Concatenation( ~.SourceRepository.URL,
-                                 "/releases/download/v", ~.Version,
-                                 "/fga-", ~.Version ),
+ArchiveFormats := ".tar.gz .tar.bz2",
 
-##  Here you  must provide a short abstract explaining the package content 
-##  in HTML format (used on the package overview Web page) and an URL 
-##  for a Webpage with more detailed information about the package
-##  (not more than a few lines, less is ok):
-##  Please, use '<span class="pkgname">GAP</span>' and
-##  '<span class="pkgname">MyPKG</span>' for specifying package names.
-##  
 AbstractHTML := 
-  "The <span class=\"pkgname\">FGA</span> package installs methods for \
-   computations with finitely generated subgroups of free groups and \
-   provides a presentation for their automorphism groups.",
+  "This is a pseudo package that contains no actual\
+  <span class=\"pkgname\">GAP</span> code. Instead, it is a template for other\
+  GAP packages that allows to quickly setup GitHub Pages.",
 
-##  On the GAP Website there is an online version of all manuals in the
-##  GAP distribution. To handle the documentation of a package it is
-##  necessary to have:
-##     - an archive containing the package documentation (in at least one 
-##       of HTML or PDF-format, preferably both formats)
-##     - the start file of the HTML documentation (if provided), *relative to
-##       package root*
-##     - the PDF-file (if provided) *relative to the package root*
-##  For links to other package manuals or the GAP manuals one can assume 
-##  relative paths as in a standard GAP installation. 
-##  Also, provide the information about autoloadability of the documentation.
-##  
-##  Please, don't include unnecessary files (.log, .aux, .dvi, .ps, ...) in
-##  the provided documentation archive.
-##  
-# in case of several help books give a list of such records here:
 PackageDoc := rec(
-  # use same as in GAP            
-  BookName  := "FGA",
+  BookName  := "GitHubPagesForGAP",
   ArchiveURLSubset := ["doc"],
-  HTMLStart := "doc/chap0_mj.html",
+  HTMLStart := "doc/chap0.html",
   PDFFile   := "doc/manual.pdf",
   SixFile   := "doc/manual.six",
-  LongTitle := "Free Group Algorithms",
+  LongTitle := "A GitHub Pages generator for GAP packages",
 ),
 
-
-##  Are there restrictions on the operating system for this package? Or does
-##  the package need other packages to be available?
+# The following dependencies are fake and for testing / demo purposes
 Dependencies := rec(
-  GAP := ">=4.8",
-  NeededOtherPackages := [],
-  SuggestedOtherPackages := [],
+  GAP := ">=4.8.1",
+  NeededOtherPackages := [
+    ["GAPDoc", ">= 1.2"],
+    ["IO", ">= 4.1"],
+  ],
+  SuggestedOtherPackages := [["orb", ">= 4.2"]],
   ExternalConditions := []
 ),
 
 AvailabilityTest := ReturnTrue,
-#BannerString := ""
 
-##  *Optional*, but recommended: path relative to package root to a file which 
-##  contains as many tests of the package functionality as sensible.
-TestFile := "tst/testall.g",
-
-Keywords := ["free groups", "inverse finite automata",
-             "basic coset enumeration",
-             "finite presentation of the automorphism group of a free group"],
-
-AutoDoc := rec(
-    TitlePage := rec(
-        TitleComment := "<E>Note:</E> This version of FGA is a fork of the original FGA, maintained by the GAP Team.",
-    ),
-),
+Keywords := ["GitHub Pages", "GAP"]
 
 ));
+
+
