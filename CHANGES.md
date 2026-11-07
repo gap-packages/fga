@@ -1,6 +1,6 @@
 This file describes changes in the FGA package.
 
-## 1.5.1 (unreleased)
+## 1.5.1 (2026-11-07)
 
 - Install the `PreImagesRepresentative` method for free group homomorphisms
   as `PreImagesRepresentativeNC`, for GAP versions that have it (#10)
