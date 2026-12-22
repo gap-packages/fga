@@ -81,7 +81,7 @@ explained in <Cite Key="Sievers03"/>.
 
 The &FGA; package mainly installs new methods for operations that are
 already known to &GAP;.  They overlap with methods in the &GAP;
-library in the case of groups of finite index.  In this case, &GAP;s
+library in the case of groups of finite index.  In this case, &GAP;'s
 methods are usually faster, and the &FGA; package tries to recognize
 such cases and to refer to &GAP;.
 <P/>
