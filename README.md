@@ -15,8 +15,8 @@ centralizers, and intersections where the groups involved are finitely
 generated subgroups of free groups.
 
 In addition, it provides generators and a finite presentation for the
-automorphism group of a finitely generated free group and allows to
-write any such automorphism as word in these generators.
+automorphism group of a finitely generated free group and allows one to
+write any such automorphism as a word in these generators.
 
 Note that this version of FGA is a fork of the original FGA package
 by Christian Sievers, available at <https://github.com/chsievers/fga>.

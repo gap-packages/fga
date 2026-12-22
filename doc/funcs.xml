@@ -187,7 +187,7 @@ generators, if no other generators were stored at creation time.
 <Heading>Constructive membership test</Heading>
 
 It is not only possible to test whether an element is in a finitely
-generated subgroup of free group, this can also be done
+generated subgroup of a free group, this can also be done
 constructively.  The idiomatic way to do so is by using a
 homomorphism.
 <P/>
@@ -254,9 +254,9 @@ the second free generator.
 <Heading>Automorphism groups of free groups</Heading>
 
 The &FGA; package knows presentations of the automorphism groups of free
-groups. It also allows to express an automorphism as word in the
+groups. It also allows one to express an automorphism as a word in the
 generators of these presentations.
-This sections repeats the &GAP; standard methods to do so and shows
+This section repeats the &GAP; standard methods to do so and shows
 functions to obtain the generating automorphisms.
 
 <ManSection>
@@ -289,7 +289,7 @@ gap> Range( iso );
 <fp group on the generators [ O, P, U ]>
 ]]></Example>
 <P/>
-To express an automorphism as word in the generators of the
+To express an automorphism as a word in the generators of the
 presentation, just apply the isomorphism obtained from
 <C>IsomorphismFpGroup</C>.
 <P/>
